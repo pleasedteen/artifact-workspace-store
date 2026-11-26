@@ -1,0 +1,20 @@
+#!/bin/sh
+# SnapVault command launcher. Uses Node's native TypeScript support.
+set -eu
+
+SOURCE=$0
+case "$SOURCE" in
+  */*) ;;
+  *) SOURCE=$(command -v "$SOURCE") ;;
+esac
+while [ -L "$SOURCE" ]; do
+  DIR=$(CDPATH= cd -P "$(dirname "$SOURCE")" && pwd)
+  LINK=$(readlink "$SOURCE")
+  case "$LINK" in
+    /*) SOURCE=$LINK ;;
+    *) SOURCE=$DIR/$LINK ;;
+  esac
+done
+ROOT=$(CDPATH= cd -P "$(dirname "$SOURCE")/.." && pwd)
+
+exec node --experimental-strip-types --experimental-sqlite --no-warnings=ExperimentalWarning "$ROOT/src/cli.ts" "$@"

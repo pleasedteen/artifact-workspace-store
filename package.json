@@ -1,0 +1,24 @@
+{
+  "name": "snapvault",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline content-addressed snapshot library with rebaseable persistent workspaces",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "bin": {
+    "sv": "bin/sv",
+    "snapvault": "bin/sv"
+  },
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./cli": "./src/cli.ts"
+  },
+  "scripts": {
+    "test": "bash scripts/verify.sh",
+    "verify": "bash scripts/verify.sh",
+    "sv": "node --experimental-strip-types --experimental-sqlite --no-warnings=ExperimentalWarning src/cli.ts"
+  }
+}
